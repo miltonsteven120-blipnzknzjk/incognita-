@@ -3,182 +3,140 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Noche Estrellada de Amor</title>
+<title>Noche Viva</title>
 
 <style>
+html, body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: 'Georgia', serif;
+}
+
+/* CIELO */
 body {
-    margin: 0;
-    background: black;
-    overflow: hidden;
-    font-family: Arial, sans-serif;
+  background: radial-gradient(circle at top, #1b2b4f, #02010a);
 }
 
-/* Corazón inicial */
-#heart {
-    position: absolute;
-    top: 40%;
-    width: 100%;
-    text-align: center;
-    font-size: 90px;
-    cursor: pointer;
-    animation: latido 1.2s infinite;
-    color: red;
-}
-
-@keyframes latido {
-    0% { transform: scale(1); }
-    50% { transform: scale(1.3); }
-    100% { transform: scale(1); }
-}
-
-/* Escena */
-#scene {
-    display: none;
-    width: 100vw;
-    height: 100vh;
-    position: relative;
-}
-
-/* Estrellas */
+/* ESTRELLAS */
 .star {
-    position: absolute;
-    font-size: 22px;
-    cursor: pointer;
+  position: absolute;
+  background: white;
+  border-radius: 50%;
+  opacity: 0.8;
+  animation: twinkle 3s infinite ease-in-out;
 }
 
-/* Mensajes */
-.message {
-    position: absolute;
-    color: #ffd1dc;
-    font-size: 14px;
-    animation: fade 3s forwards;
+@keyframes twinkle {
+  0%,100% { opacity: 0.3; }
+  50% { opacity: 1; }
 }
 
-@keyframes fade {
-    from { opacity: 1; }
-    to { opacity: 0; }
+/* RÍO */
+#river {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 35%;
+  background: linear-gradient(
+    to bottom,
+    rgba(20,40,80,0.4),
+    rgba(5,15,40,0.95)
+  );
+  overflow: hidden;
 }
 
-/* Cascada */
-.water {
-    position: absolute;
-    left: 50%;
-    width: 4px;
-    height: 100%;
-    background: linear-gradient(transparent, #4fc3f7);
-    animation: flow 1s infinite linear;
+/* REFLEJOS */
+.reflection {
+  position: absolute;
+  width: 2px;
+  height: 40px;
+  background: rgba(255,255,255,0.4);
+  animation: flow 4s infinite linear;
 }
 
 @keyframes flow {
-    from { background-position: 0 0; }
-    to { background-position: 0 100px; }
+  from { transform: translateY(-40px); }
+  to { transform: translateY(300px); }
 }
 
-/* Flores */
+/* MENSAJE */
+.message {
+  position: absolute;
+  color: #ffdede;
+  font-size: 16px;
+  animation: fade 4s forwards;
+}
+
+@keyframes fade {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+/* FLORES */
 .flower {
-    position: absolute;
-    bottom: 15px;
-    font-size: 36px;
-    cursor: pointer;
-}
-
-/* Lluvia de corazones */
-.heart-rain {
-    position: absolute;
-    font-size: 20px;
-    animation: fall 4s linear forwards;
-}
-
-@keyframes fall {
-    from { top: -10px; opacity: 1; }
-    to { top: 100vh; opacity: 0; }
+  position: absolute;
+  bottom: 10px;
+  font-size: 38px;
+  cursor: pointer;
 }
 </style>
 </head>
 
 <body>
 
-<div id="heart">❤️<br><small style="color:white;">Tócame</small></div>
-
-<div id="scene">
-    <div class="water"></div>
-</div>
-
-<!-- Música romántica -->
-<audio id="music" loop>
-    <source src="https://cdn.pixabay.com/audio/2022/03/15/audio_6d8f59b5b4.mp3" type="audio/mpeg">
-</audio>
+<div id="river"></div>
 
 <script>
-const frasesEstrellas = [
-    "Eres mi universo ✨",
-    "Mi corazón late por ti ❤️",
-    "Eres mi destino 🌌",
-    "Siempre tú 💫",
-    "Te amo más de lo que imaginas 💖"
+const frases = [
+  "Eres mi calma",
+  "Aquí también pienso en ti",
+  "El amor se queda",
+  "Esta noche guarda tu nombre",
+  "Nada brilla más que tú"
 ];
 
-const frasesFlores = [
-    "Mi amor florece contigo 🌸",
-    "Eres mi calma 🌼",
-    "Eres mi hogar 🌹",
-    "Mi alma te eligió 💕"
-];
-
-document.getElementById("heart").onclick = () => {
-    document.getElementById("heart").style.display = "none";
-    document.getElementById("scene").style.display = "block";
-    document.getElementById("music").play();
-    crearEstrellas();
-    crearFlores();
-    lluviaCorazones();
-};
-
-function crearEstrellas() {
-    for (let i = 0; i < 25; i++) {
-        const star = document.createElement("div");
-        star.className = "star";
-        star.innerHTML = "⭐";
-        star.style.left = Math.random() * 100 + "vw";
-        star.style.top = Math.random() * 70 + "vh";
-
-        star.onclick = () => {
-            sorpresa("💌 " + frasesEstrellas[Math.floor(Math.random() * frasesEstrellas.length)]);
-        };
-
-        document.getElementById("scene").appendChild(star);
-    }
+// Crear estrellas
+for (let i = 0; i < 120; i++) {
+  const s = document.createElement("div");
+  s.className = "star";
+  const size = Math.random() * 2 + 1;
+  s.style.width = size + "px";
+  s.style.height = size + "px";
+  s.style.left = Math.random() * 100 + "vw";
+  s.style.top = Math.random() * 70 + "vh";
+  s.onclick = (e) => showMessage(e.clientX, e.clientY);
+  document.body.appendChild(s);
 }
 
-function crearFlores() {
-    for (let i = 0; i < 4; i++) {
-        const flower = document.createElement("div");
-        flower.className = "flower";
-        flower.innerHTML = "🌸";
-        flower.style.left = (15 + i * 20) + "vw";
+// Reflejos del río
+setInterval(() => {
+  const r = document.createElement("div");
+  r.className = "reflection";
+  r.style.left = Math.random() * 100 + "vw";
+  document.getElementById("river").appendChild(r);
+  setTimeout(() => r.remove(), 4000);
+}, 300);
 
-        flower.onclick = () => {
-            sorpresa("🌹 " + frasesFlores[Math.floor(Math.random() * frasesFlores.length)]);
-        };
-
-        document.getElementById("scene").appendChild(flower);
-    }
+// Flores
+for (let i = 0; i < 4; i++) {
+  const f = document.createElement("div");
+  f.className = "flower";
+  f.innerHTML = "🌸";
+  f.style.left = (20 + i * 20) + "vw";
+  f.onclick = () => alert(frases[Math.floor(Math.random()*frases.length)]);
+  document.body.appendChild(f);
 }
 
-function sorpresa(texto) {
-    alert(texto);
-}
-
-function lluviaCorazones() {
-    setInterval(() => {
-        const h = document.createElement("div");
-        h.className = "heart-rain";
-        h.innerHTML = "💖";
-        h.style.left = Math.random() * 100 + "vw";
-        document.body.appendChild(h);
-
-        setTimeout(() => h.remove(), 4000);
-    }, 300);
+function showMessage(x, y) {
+  const m = document.createElement("div");
+  m.className = "message";
+  m.innerText = frases[Math.floor(Math.random()*frases.length)];
+  m.style.left = x + "px";
+  m.style.top = y + "px";
+  document.body.appendChild(m);
+  setTimeout(() => m.remove(), 4000);
 }
 </script>
 
